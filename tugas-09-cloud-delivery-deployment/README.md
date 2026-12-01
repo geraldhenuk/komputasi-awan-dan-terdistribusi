@@ -15,6 +15,11 @@ Pemerintah ingin membangun **Sistem Data Kependudukan** (nama, NIK, alamat, data
 
 1. **Rekomendasikan Deployment Model** (Public / Private / Hybrid / Community Cloud) yang paling tepat untuk sistem ini. Jelaskan alasannya berdasarkan **karakteristik NIST** (on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service) dikaitkan dengan kebutuhan kerahasiaan vs skalabilitas.
 2. **Rekomendasikan Service Model** (IaaS / PaaS / SaaS) yang tepat untuk komponen-komponen berbeda dari sistem ini (boleh berbeda service model untuk komponen berbeda, mis. database inti vs portal publik untuk pengecekan status).
+- Basis Data Kependudukan & Biometrik Inti (IaaS di Private Cloud): Memberikan kontrol penuh atas OS, jaringan privat, enkripsi, dan kunci keamanan untuk data paling sensitif (NIK, identitas, biometrik).
+
+- API Gateway, Layanan Verifikasi KYC & Antrean Pesan (PaaS): Mempercepat auto-scaling, manajemen runtime/container, dan rate limiting saat lonjakan trafik lintas instansi tanpa mengelola server dasar secara manual.
+
+- Portal Pengecekan Status, Monitoring & Notifikasi Layanan (SaaS dengan pembatasan data): Mempercepat operasional layanan pendukung dan pemantauan, dengan syarat tidak menyimpan data biometrik/PII mentah melainkan hanya status atau log yang telah dibatasi.
 3. Jelaskan **minimal 2 risiko spesifik** dari pilihan kalian dan mitigasinya (mis. jika Hybrid Cloud dipilih: risiko sinkronisasi data antara private & public segment).
 4. Bandingkan singkat dengan **satu alternatif yang kalian tolak** — kenapa alternatif itu kurang tepat (mis. kenapa Public Cloud murni ditolak, atau kenapa Private Cloud murni dianggap kurang skalabel).
 
