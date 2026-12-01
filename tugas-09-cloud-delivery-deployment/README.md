@@ -48,7 +48,7 @@ Pas ribuan instansi akses barengan di jam sibuk, data yang baru di-*update* sama
 
 * **Mitigasi:** Semua proses ubah atau tambah data (*write*) wajib terpusat di Private Cloud sebagai satu-satunya sumber data utama (*Single Source of Truth*). Kalau butuh *caching* buat mempercepat akses baca, cukup pakai sinkronisasi satu arah khusus untuk data indeks yang nggak sensitif dengan *TTL* pendek. Tambahin juga *queueing* dan *circuit breaker* biar lonjakan trafik nggak bikin *database* inti ikut jebol.
 
-4. Bandingkan singkat dengan **satu alternatif yang kalian tolak** — kenapa alternatif itu kurang tepat (mis. kenapa Public Cloud murni ditolak, atau kenapa Private Cloud murni dianggap kurang skalabel).
+Bandingkan singkat dengan **satu alternatif yang kalian tolak** — kenapa alternatif itu kurang tepat (mis. kenapa Public Cloud murni ditolak, atau kenapa Private Cloud murni dianggap kurang skalabel).
 
 Kalau cuma ngejar skalabilitas biar anti-*down* pas musim pemilu dan nggak mau keluar modal gede di awal buat beli *server*, Public Cloud murni emang paling praktis. Tapi buat sistem data kependudukan, opsi ini kurang tepat karena:
 
