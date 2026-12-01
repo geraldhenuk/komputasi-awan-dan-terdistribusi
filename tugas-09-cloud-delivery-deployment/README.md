@@ -14,6 +14,20 @@ Pemerintah ingin membangun **Sistem Data Kependudukan** (nama, NIK, alamat, data
 ## Tugas Kelompok
 
 1. **Rekomendasikan Deployment Model** (Public / Private / Hybrid / Community Cloud) yang paling tepat untuk sistem ini. Jelaskan alasannya berdasarkan **karakteristik NIST** (on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service) dikaitkan dengan kebutuhan kerahasiaan vs skalabilitas.
+Rekomendasi dari kami untuk Deployment Model: **Hybrid Cloud**
+Sistem Data Kependudukan membutuhkan **kerahasiaan maksimal** untuk data inti (NIK, biometrik, alamat) sekaligus **skalabilitas tinggi** untuk akses publik. Tidak ada satu deployment model tunggal yang memenuhi keduanya, sehingga dipilih **Hybrid Cloud**: Private Cloud untuk data inti, Public Cloud untuk portal publik non-sensitif.
+
+Alasan berdasarkan NIST
+| Karakteristik NIST | Kebutuhan Sistem Kependudukan | Implikasi Deployment |
+|---|---|---|
+| **On-demand self-service** | Lonjakan akses saat pemilu/pendaftaran sekolah butuh tambahan resource dalam hitungan menit | Public Cloud menyediakan self-service instan; Private Cloud pemerintah terbatas kapasitas fisik dan butuh pengadaan berbulan-bulan |
+| **Broad network access** | Ribuan instansi (bank KYC, kepolisian, dukcapil daerah) mengakses dari berbagai lokasi | Portal publik di Public Cloud mudah diakses; database inti di Private Cloud hanya diakses via API gateway terbatas |
+| **Resource pooling** | Data biometrik & NIK tidak boleh tercampur dengan tenant lain | Private Cloud menjamin isolasi resource penuh; Public Cloud hanya untuk data agregat/anonim |
+| **Rapid elasticity** | Lonjakan trafik tidak boleh menyebabkan downtime layanan publik | Public Cloud auto-scale untuk portal; Private Cloud tidak elastis untuk beban variabel |
+| **Measured service** | Anggaran pemerintah terbatas, perlu transparansi biaya | Public Cloud pay-as-you-go cocok untuk beban variabel; Private Cloud fixed cost untuk data inti |
+
+**Kesimpulan:** Data inti kependudukan (NIK, biometrik, alamat) disimpan di **Private Cloud** yang dikendalikan penuh oleh negara untuk memenuhi UU PDP. Portal pengecekan status dan layanan publik ditempatkan di **Public Cloud** agar dapat diskalakan saat lonjakan akses tanpa membahayakan data sensitif. Keduanya dihubungkan oleh API gateway dengan tokenisasi.
+
 2. **Rekomendasikan Service Model** (IaaS / PaaS / SaaS) yang tepat untuk komponen-komponen berbeda dari sistem ini (boleh berbeda service model untuk komponen berbeda, mis. database inti vs portal publik untuk pengecekan status).
 
 | Komponen Sistem | Service Model | Alasan Pemilihan |
