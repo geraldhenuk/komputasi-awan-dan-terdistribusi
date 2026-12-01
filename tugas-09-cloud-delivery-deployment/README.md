@@ -14,6 +14,7 @@ Pemerintah ingin membangun **Sistem Data Kependudukan** (nama, NIK, alamat, data
 ## Tugas Kelompok
 
 1. **Rekomendasikan Deployment Model** (Public / Private / Hybrid / Community Cloud) yang paling tepat untuk sistem ini. Jelaskan alasannya berdasarkan **karakteristik NIST** (on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service) dikaitkan dengan kebutuhan kerahasiaan vs skalabilitas.
+
 Rekomendasi dari kami untuk Deployment Model: **Hybrid Cloud**
 Sistem Data Kependudukan membutuhkan **kerahasiaan maksimal** untuk data inti (NIK, biometrik, alamat) sekaligus **skalabilitas tinggi** untuk akses publik. Tidak ada satu deployment model tunggal yang memenuhi keduanya, sehingga dipilih **Hybrid Cloud**: Private Cloud untuk data inti, Public Cloud untuk portal publik non-sensitif.
 
