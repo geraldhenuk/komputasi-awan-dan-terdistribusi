@@ -32,8 +32,47 @@ Simulasikan (di laptop, memakai Docker Compose) sebuah arsitektur dengan **Load 
 ## Analisis yang Wajib Ditulis di `README.md`
 
 1. Bukti distribusi beban (angka request per instance) dari load test horizontal.
+
+Pengujian dilakukan menggunakan `load_test.py` dengan mengirimkan **300 request** dan tingkat konkurensi **30 thread** ke Load Balancer Nginx (`http://localhost:8080/`). Hasil menunjukkan bahwa Nginx berhasil mendistribusikan beban secara merata menggunakan algoritma *round-robin* bawaan:
+
+| Skenario Pengujian | Jumlah Instance | Distribusi Request per Instance | Waktu Total | Latensi Rata-rata | Latensi Maksimal | Error |
+|---|---|---|---|---|---|---|
+| Horizontal (Awal) | 3 (`app1`–`app3`) | `app1`: 100, `app2`: 100, `app3`: 100 | 1,03 detik | 85,47 ms | 482,77 ms | 0 |
+| Horizontal (Scale-up) | 4 (`app1`–`app4`) | `app1`: 75, `app2`: 75, `app3`: 75, `app4`: 75 | 0,76 detik | 63,76 ms | 219,43 ms | 0 |
+| Vertical Scaling | 1 (`app-vertical`) | `app-vertical`: 300 | 0,71 detik | 59,55 ms | 193,86 ms | 0 |
+
+Ketika jumlah instance ditambah dari **3 menjadi 4**, beban per instance turun dari **100 request menjadi 75 request**, waktu total pemrosesan berkurang dari **1,03 detik menjadi 0,76 detik**, dan latensi maksimal turun lebih dari setengahnya (dari **482,77 ms menjadi 219,43 ms**).
+
 2. Perbandingan hasil **Horizontal Scaling (3-4 instance kecil)** vs **Vertical Scaling (1 instance besar)** — mana yang lebih tangguh untuk skenario *thundering herd* seperti TicketGo, dan kenapa.
+
+**Hasil Vertical Scaling (1 instance `app-vertical`):**
+| Instance | Jumlah Request |
+|---|---|
+| app-vertical | 300 |
+
+Latensi rata-rata 59.55 ms (maks 193.86 ms), selesai 0.71 detik.
+
+**Perbandingan:**
+
+| Aspek | Horizontal (3–4 instance) | Vertical (1 instance besar) |
+|---|---|---|
+| Distribusi | Merata ke 3–4 node | Semua ke 1 node |
+| Latensi rata-rata | 63.76–85.47 ms | 59.55 ms |
+| Ketangguhan (fault tolerance) | Tinggi — 1 node mati, node lain jalan | Rendah — *single point of failure* |
+| Skalabilitas | Hampir tak terbatas (tambah node) | Terbatas pada batas hardware |
+| Cocok untuk *thundering herd* | **Ya** | **Tidak** |
+
+**Kesimpulan:** Untuk skenario *thundering herd* seperti TicketGo (1 juta pengguna dalam 1 menit), **Horizontal Scaling lebih tangguh**. Alasannya: (1) beban dibagi ke banyak node sehingga tiap node tidak kehabisan koneksi/CPU; (2) jika satu instance crash, instance lain tetap melayani (high availability); (3) bisa terus menambah node mengikuti lonjakan trafik. Vertical scaling memang latensinya sedikit lebih rendah di simulasi kecil ini, tetapi memiliki *single point of failure* dan cepat mentok di batas hardware — tidak cocok untuk lonjakan ekstrem.
+
 3. Jelaskan **keterbatasan simulasi ini** dibanding *auto-scaling* cloud sungguhan (mis. AWS Auto Scaling Group): di sini kalian menambah instance **manual**, sedangkan cloud asli menambah/mengurangi instance **otomatis berdasarkan metrik** (CPU, jumlah request) tanpa campur tangan manusia. Jelaskan komponen apa yang dibutuhkan agar proses manual kalian bisa jadi otomatis (mis. metric collector + auto-scaler + health check).
+
+Pada simulasi ini, penambahan instance (`app4`) dilakukan **manual**: mengedit `docker-compose.yml` + `nginx/nginx.conf`, lalu `docker compose up --build`. Di cloud nyata (mis. AWS Auto Scaling Group), penambahan/pengurangan instance dilakukan **otomatis berdasarkan metrik** (CPU utilization, jumlah request, dsb.) tanpa campur tangan manusia.
+
+Agar proses manual ini bisa menjadi otomatis, dibutuhkan komponen:
+1. **Metric Collector** — mengumpulkan metrik (CPU, request rate), mis. CloudWatch/Prometheus.
+2. **Auto-scaler** — memutuskan kapan scale-out/scale-in berdasarkan threshold, mis. AWS ASG/Kubernetes HPA.
+3. **Health Check** — memastikan instance baru benar-benar siap menerima trafik sebelum didaftarkan ke load balancer (mis. Nginx `max_fails`, atau health endpoint `/health`).
+4. **Service Discovery / Dynamic Upstream** — agar load balancer otomatis tahu daftar instance terbaru tanpa restart manual (mis. Consul, atau Nginx Plus API, atau `resolver` + DNS dinamis).
 
 ## Struktur Submission
 
