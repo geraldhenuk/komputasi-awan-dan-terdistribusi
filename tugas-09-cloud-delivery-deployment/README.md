@@ -15,11 +15,13 @@ Pemerintah ingin membangun **Sistem Data Kependudukan** (nama, NIK, alamat, data
 
 1. **Rekomendasikan Deployment Model** (Public / Private / Hybrid / Community Cloud) yang paling tepat untuk sistem ini. Jelaskan alasannya berdasarkan **karakteristik NIST** (on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service) dikaitkan dengan kebutuhan kerahasiaan vs skalabilitas.
 2. **Rekomendasikan Service Model** (IaaS / PaaS / SaaS) yang tepat untuk komponen-komponen berbeda dari sistem ini (boleh berbeda service model untuk komponen berbeda, mis. database inti vs portal publik untuk pengecekan status).
-- Basis Data Kependudukan & Biometrik Inti (IaaS di Private Cloud): Memberikan kontrol penuh atas OS, jaringan privat, enkripsi, dan kunci keamanan untuk data paling sensitif (NIK, identitas, biometrik).
+## 2. Rekomendasi Service Model per Komponen Sistem
 
-- API Gateway, Layanan Verifikasi KYC & Antrean Pesan (PaaS): Mempercepat auto-scaling, manajemen runtime/container, dan rate limiting saat lonjakan trafik lintas instansi tanpa mengelola server dasar secara manual.
-
-- Portal Pengecekan Status, Monitoring & Notifikasi Layanan (SaaS dengan pembatasan data): Mempercepat operasional layanan pendukung dan pemantauan, dengan syarat tidak menyimpan data biometrik/PII mentah melainkan hanya status atau log yang telah dibatasi.
+| Komponen Sistem | Service Model | Alasan Pemilihan |
+| :--- | :--- | :--- |
+| **Basis Data Kependudukan, Biometrik Inti & Infrastruktur Komputasi/Jaringan** (NIK, biometrik, *VM*, *load balancer*, *network bridge*) | **IaaS** (*Hybrid Cloud*) | Memberikan kendali penuh atas sistem operasi, partisi jaringan, enkripsi, dan kedaulatan data inti di segmen *private*, sekaligus memungkinkan ekspansi *VM/node* komputasi ke segmen *public* (*cloud bursting*) saat lonjakan trafik musiman. |
+| **API Gateway, Layanan Verifikasi KYC & *Message Queue*** (validasi NIK untuk bank/kepolisian, antrean lonjakan trafik) | **PaaS** (*Hybrid / Public Cloud*) | Mempercepat *auto-scaling*, *rate limiting*, dan manajemen *runtime/container* saat lonjakan akses pemilu atau pendaftaran sekolah tanpa membebani tim internal dengan pemeliharaan OS manual. |
+| **Portal Pengecekan Status, *Monitoring* & Notifikasi** (pelacakan status layanan, *dashboard* pemantauan, notifikasi akses) | **SaaS** (dengan pembatasan data & SSO) | Mempercepat operasional layanan pendukung dan pemantauan, dengan syarat hanya memproses metadata status/log ter-*masking* dan tidak menyimpan data biometrik/PII mentah. |
 3. Jelaskan **minimal 2 risiko spesifik** dari pilihan kalian dan mitigasinya (mis. jika Hybrid Cloud dipilih: risiko sinkronisasi data antara private & public segment).
 4. Bandingkan singkat dengan **satu alternatif yang kalian tolak** — kenapa alternatif itu kurang tepat (mis. kenapa Public Cloud murni ditolak, atau kenapa Private Cloud murni dianggap kurang skalabel).
 
