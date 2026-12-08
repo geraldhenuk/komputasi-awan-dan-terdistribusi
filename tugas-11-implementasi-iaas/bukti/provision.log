@@ -1,0 +1,13 @@
+2026-12-08 14:45:28 - Provisioning dimulai - simulasi VM baru menyala
+2026-12-08 14:45:28 - File dummy perusahaan berhasil dibuat di /data/penting
+2026-12-08 14:45:28 - [BACKUP] Berhasil menyalin data ke /data/backup/backup-20261208-144528
+2026-12-08 14:45:28 - Backup awal selesai dijalankan
+2026-12-08 14:45:28 - Cron daemon aktif - backup otomatis dijadwalkan setiap 1 menit
+2026-12-08 14:45:28 - Provisioning selesai - memantau log otomasi...
+2026-12-08 14:46:01 - [BACKUP] Berhasil menyalin data ke /data/backup/backup-20261208-144601
+2026-12-08 14:47:01 - [BACKUP] Berhasil menyalin data ke /data/backup/backup-20261208-144701
+2026-12-08 14:48:01 - [BACKUP] Berhasil menyalin data ke /data/backup/backup-20261208-144801
+2026-12-08 14:49:01 - [BACKUP] Berhasil menyalin data ke /data/backup/backup-20261208-144901
+2026-12-08 14:50:01 - [BACKUP] Berhasil menyalin data ke /data/backup/backup-20261208-145001
+2026-12-08 14:51:01 - [BACKUP] Berhasil menyalin data ke /data/backup/backup-20261208-145101
+2026-12-08 14:52:01 - [BACKUP] Berhasil menyalin data ke /data/backup/backup-20261208-145201
