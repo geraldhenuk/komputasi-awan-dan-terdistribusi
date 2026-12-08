@@ -14,6 +14,17 @@
   - `02-verifikasi-backup-cron.png`: Memverifikasi eksekusi backup berulang (`14:46:01` dan `14:47:01`), daftar folder snapshot di `/data/backup` beserta isinya (`laporan_keuangan.csv` dan `schema_db.sql`), serta jadwal aktif `crontab -l` (`* * * * * /opt/provision/run_backup.sh`).
   - `provision.log`: Mencatat alur lengkap sejak provisioning dimulai (`14:45:28`) hingga backup terjadwal berjalan tiap menit sampai `14:52:01`.
 
+  ## Analisis Fungsi Script provision.sh
+
+| Bagian Script | Fungsi | Dampak Jika Dihapus |
+|---|---|---|
+| `set -euo pipefail` | Mengatur penanganan error Bash | Kesalahan tertentu berpotensi tidak terdeteksi |
+| `mkdir -p` | Membuat direktori sumber dan backup | Direktori mungkin tidak tersedia |
+| Pembuatan file dummy | Menyiapkan data pengujian | Tidak ada data awal untuk dicadangkan |
+| `rsync -a` | Menyalin data ke folder backup | Data tidak tersalin |
+| `crontab` | Menjadwalkan backup | Backup berkala tidak berjalan |
+| `tail -n 0 -f` | Menjaga container tetap berjalan dan memantau log | Container dapat berhenti setelah script selesai |
+
 ## Log Penggunaan AI (Level 2)
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 | :--- | :--- | :--- | :--- | :--- |

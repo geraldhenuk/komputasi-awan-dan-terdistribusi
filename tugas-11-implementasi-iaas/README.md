@@ -35,8 +35,25 @@ docker run --rm -it foodgo-custom-vm
 ## Analisis yang Wajib Ditulis di `README.md`
 
 1. Jelaskan mengapa skenario ini termasuk **IaaS** (bukan PaaS/SaaS) — kaitkan dengan siapa yang bertanggung jawab mengelola apa (OS, runtime, aplikasi) di model IaaS.
+
+Skenario ini termasuk *Infrastructure as a Service* (IaaS) karena kelompok kami (sebagai "perusahaan") memegang kendali penuh atas seluruh lapisan dari sistem operasi hingga aplikasi.
+- Kami memilih dan mengonfigurasi OS (Ubuntu 22.04) di dalam Dockerfile.
+- Kami menginstal *runtime* dan *tools* sendiri (seperti `con` dan `rsync`).
+- Kami menulis aplikasi otomatisnya (`provision.sh` dan `run_backup.sh`)
+Dalam model IaaS asli (misal AWS EC2), *provider* cloud hanya menyediakan infrastruktur *hardware* dan virtualisasi (hypervisor). Pengelolaan OS, *security patching*, runtime, hingga aplikasi sepenuhnya menjadi tanggung jawab pengguna. Ini berbeda dengan PaaS (provider mengurus OS dan runtime) atau SaaS (provider mengurus semuanya hingga aplikasi).
+
 2. Jelaskan **perbedaan Docker container vs VM sungguhan** (isolasi kernel, overhead, use case mana yang lebih cocok untuk container vs VM) — dan kapan simulasi Docker ini **tidak cukup** merepresentasikan IaaS asli (mis. jika perusahaan butuh kernel Linux custom atau OS berbeda dari host).
+
+- **Isolasi Kernel:** Docker container berbagi kernel dengan *host* (mesin lokal), sehingga isolasinya lebih ringan. VM sungguhan memiliki kernel OS sendiri yang terisolasi penuh berkat hypervisor.
+- **Overhead:** Container jauh lebih ringan dan *startup*-nya hanya hitungan detik karena tidak perlu mem-boot OS. VM memakan *resource* lebih besar dan butuh waktu lebih lama untuk menyala.
+- **Kapan Container Kurang Tepat?:** Simulasi Docker ini tidak cukup merepsentasikan IaaS asli jika perusahaan membutuhkan kernel Linux yang dikustomisasi (misal untuk *security hardening* tingkat lanjut) atau ingi menjalankan OS yang secara fundamental berbeda dari *host* (misal butuh menjalankan Windows Server di host Linux).
+
 3. Estimasi kasar: jika ini benar-benar di-deploy ke VM cloud (mis. AWS EC2 t2.micro Free Tier), instance seperti apa yang dibutuhkan dan berapa biayanya jika keluar dari batas free tier?
+
+Untuk skrip backup ringan seperti ini, instance yang paling cocok adalah **AWS EC2 t2.micro** atau **t3.micro** (1 vCPU, 1 GiB RAM).
+- Jika masih dalam batas *Free Tier* (750 jam/bulan untuk akun baru), biayanya **$0**.
+- Jika sudah keluar dari batas **Free Tier**, biaya *On-Demand* untuk t2.micro di region US-East (N.Virginia) adalah sekitar **$0.0116 per jam**. Jika dihitung untuk pemakaian penuh 1 bulan (sekitar 730 jam), biayanya sekitar **$8.47 per bulan**.
+- Biaya ini belum termasuk biaya *storage* EBS (penyimpanan backup) dan biaya transfer data keluar (data egress).
 
 ## Struktur Submission
 
