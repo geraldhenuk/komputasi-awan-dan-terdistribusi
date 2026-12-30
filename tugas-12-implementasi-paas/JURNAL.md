@@ -17,4 +17,3 @@
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
 | 30 Des 2026 | Gemini | Menanyakan langkah umum pengerjaan dan deploy Tugas 12 di Windows | Memberikan panduan perintah `venv` di Windows PowerShell, langkah umum deploy ke Render/PythonAnywhere, dan daftar screenshot untuk folder `bukti/`. | Digunakan sebagai panduan awal saja; kode `app/app.py`, proses deploy di PythonAnywhere, dan analisis akhir dikerjakan sendiri oleh kelompok. |
-| 30 Des 2026 | Gemini | Meminta bantuan merapikan isi `JURNAL.md` sesuai template tugas berdasarkan bukti screenshot | Membantu menyusun informasi konfigurasi dari screenshot dashboard PythonAnywhere ke dalam format template `JURNAL.md`. | Diperiksa kembali oleh kelompok agar sesuai dengan kondisi aktual saat pengerjaan sebelum di-commit ke GitHub. |
